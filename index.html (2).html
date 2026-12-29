@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>나의 첫 웹사이트</title>
+<meta name="claude:search" content="한 페이지짜리 한국어 자기소개 웹사이트 예시입니다. 소개 문구, 관심사 카드, 연락 영역이 있고 위쪽 색 버튼으로 포인트 색을 바꿀 수 있습니다. 파란 청사진 느낌의 차분한 디자인이며 포트폴리오나 개인 홈페이지 템플릿과 비슷합니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f7;--ink:#13233a;--muted:#5b6b7d;--line:#c5d2de;--card:#f8fbfd;--accent:#2f6fb3;--hl:#f2d45c;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a2a;--ink:#e6eef7;--muted:#9fb0c3;--line:#2a3b52;--card:#16253a;--accent:#6fb0f0;--hl:#b79a1f}}
+:root[data-theme="dark"]{--bg:#0f1a2a;--ink:#e6eef7;--muted:#9fb0c3;--line:#2a3b52;--card:#16253a;--accent:#6fb0f0;--hl:#b79a1f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 "Noto Sans KR",system-ui,sans-serif;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;background-position:-1px -1px}
+main{max-width:720px;margin:0 auto;padding:56px 24px 72px}
+h1{font:700 clamp(44px,12vw,88px)/1.1 "Gowun Batang",serif;margin:0 0 20px;letter-spacing:-.02em}
+h1 span{background:linear-gradient(transparent 62%,var(--hl) 62%)}
+h2{font:700 24px/1.4 "Gowun Batang",serif;margin:56px 0 16px}
+p{margin:0 0 16px;max-width:34em}
+.lead{font-size:20px;color:var(--muted)}
+.themes{display:flex;align-items:center;gap:10px;margin-bottom:48px;color:var(--muted);font-size:14px}
+.themes button{width:28px;height:28px;border-radius:50%;border:2px solid var(--ink);cursor:pointer;padding:0}
+.themes button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;font-size:15px;color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 24px;text-decoration:none;font-weight:700}
+footer{margin-top:64px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<div class="themes" role="group" aria-label="포인트 색 바꾸기">색을 골라 보세요
+<button style="background:#2f6fb3" data-c="#2f6fb3" data-d="#6fb0f0" aria-label="파랑"></button>
+<button style="background:#2e8b6a" data-c="#2e8b6a" data-d="#5fd0a5" aria-label="초록"></button>
+<button style="background:#c8553d" data-c="#c8553d" data-d="#f08a72" aria-label="주황"></button>
+</div>
+<h1>안녕하세요,<br><span>하늘</span>입니다.</h1>
+<p class="lead">천천히 배우고, 직접 만들어 보는 걸 좋아해요. 오늘 처음으로 내 웹사이트를 만들었어요.</p>
+
+<h2>요즘 관심 있는 것</h2>
+<div class="grid">
+<div class="card"><h3>자기소개</h3><p>저는 하늘이에요. 호기심이 많고 새로운 걸 배우는 게 즐거워요. 요즘은 웹사이트 만들기에 도전하고 있어요.</p></div>
+<div class="card"><h3>음악</h3><p>작업할 때는 가사 없는 노래를 틀어 둬요.</p></div>
+<div class="card"><h3>산책</h3><p>걷다 보면 막혀 있던 생각이 풀려요.</p></div>
+</div>
+
+<h2>이 사이트에 대하여</h2>
+<p>이 페이지는 연습용 첫 버전이에요. 이름, 소개 문구, 관심사를 내 이야기로 바꾸면 바로 나만의 사이트가 됩니다.</p>
+<a class="btn" href="#contact">연락하기</a>
+
+<footer id="contact">hello@example.com</footer>
+</main>
+<script>
+document.querySelectorAll(".themes button").forEach(function(b){
+b.addEventListener("click",function(){
+var dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light"||document.documentElement.dataset.theme==="dark";
+document.documentElement.style.setProperty("--accent",dark?b.dataset.d:b.dataset.c);
+});});
+</script>
+</body>
+</html>
